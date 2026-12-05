@@ -35,7 +35,7 @@ export default function BrowserPreview({ recentEvents }: BrowserPreviewProps) {
     )
     .slice(-50)
     .map((e) => {
-      const d = e.detail as ScrapingDetail;
+      const d = e.detail as unknown as ScrapingDetail;
       return {
         id: e.id,
         timestamp: e.timestamp,
