@@ -95,7 +95,7 @@ Planned additions: `api/` (FastAPI), `webapp/` (React), `model/` (ML pipeline), 
 
 ## Getting Started
 
-**Prerequisites:** Python 3.10+, Poetry, Git
+**Prerequisites:** Python 3.10+ (3.11+ for `api/` and `backend/`), Poetry, Git. Node.js 20+ for `frontend/`.
 
 ```bash
 git clone <repository-url>
@@ -111,7 +111,7 @@ cd scaper/realestatecom-scraper && poetry install && cd ../..
 cd scaper/domaincom-scraper && poetry install && cd ../..
 
 # Verify
-bash scripts/verify-setup.sh
+cd models && poetry run pytest tests/ && cd ..
 make help
 ```
 
@@ -120,10 +120,10 @@ make help
 ```bash
 make format   # black (line-length 120)
 make lint     # ruff
-make test     # run tests
-
-# Run model tests directly
-cd models && poetry run pytest tests/
+# `make test` is still a placeholder; run each package's tests directly:
+cd models && poetry run pytest tests/ && cd ..
+cd ingestion && poetry run pytest && cd ..
+cd api && poetry run pytest && cd ..
 ```
 
 ## Legal & Ethical Notes

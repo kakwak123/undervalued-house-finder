@@ -16,9 +16,9 @@ frontend never hard-codes the backend address.
 
 ## Prerequisites
 
-- Python 3.9+ (tested on 3.9.6 — `X | None` union syntax patched to use `Optional`)
+- Python 3.11+ (required by `backend/pyproject.toml` and current FastAPI releases)
 - `pip3 install fastapi "uvicorn[standard]" python-dotenv`
-- Node.js 16+ and npm
+- Node.js 20+ and npm (required by Vite 6 and React Router 7)
 
 ---
 
