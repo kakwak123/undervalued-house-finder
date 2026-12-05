@@ -121,7 +121,7 @@ def test_listing_status_enum():
     ]
 
     for status in required_statuses:
-        assert hasattr(ListingStatus, status.upper().replace("_", ""))
+        assert hasattr(ListingStatus, status.upper())
         assert ListingStatus(status) is not None
 
 
@@ -130,6 +130,7 @@ def test_property_type_from_string():
     assert PropertyType.from_string("House") == PropertyType.HOUSE
     assert PropertyType.from_string("Apartment / Unit / Flat") == PropertyType.UNIT
     assert PropertyType.from_string("Townhouse") == PropertyType.TOWNHOUSE
+    assert PropertyType.from_string("Town House") == PropertyType.TOWNHOUSE
     assert PropertyType.from_string("Unknown Type") == PropertyType.OTHER
     assert PropertyType.from_string("") == PropertyType.OTHER
 
