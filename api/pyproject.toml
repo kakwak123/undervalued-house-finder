@@ -3,7 +3,6 @@ name = "undervalued-house-finder-api"
 version = "0.1.0"
 description = "REST API for the Undervalued House Finder — opportunity scoring and listing search"
 authors = ["Your Name <your.email@example.com>"]
-readme = "README.md"
 packages = [{include = "api", from = "src"}]
 
 [tool.poetry.dependencies]
