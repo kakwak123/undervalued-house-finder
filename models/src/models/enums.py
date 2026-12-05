@@ -44,15 +44,16 @@ class PropertyType(str, Enum):
 
         value_lower = value.lower().strip()
 
-        # Handle common variations
-        if "house" in value_lower:
+        # Handle common variations. "townhouse" must be checked before "house",
+        # otherwise every townhouse would be classified as a house.
+        if "townhouse" in value_lower or "town house" in value_lower:
+            return cls.TOWNHOUSE
+        elif "house" in value_lower:
             return cls.HOUSE
         elif "unit" in value_lower or "flat" in value_lower:
             return cls.UNIT
         elif "apartment" in value_lower:
             return cls.APARTMENT
-        elif "townhouse" in value_lower or "town house" in value_lower:
-            return cls.TOWNHOUSE
         elif "villa" in value_lower:
             return cls.VILLA
         elif "land" in value_lower:
