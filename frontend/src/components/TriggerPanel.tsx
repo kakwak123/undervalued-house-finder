@@ -49,10 +49,10 @@ export default function TriggerPanel() {
   return (
     <section
       aria-label="Manual triggers"
-      className="flex flex-col gap-3 border-b border-line bg-surface px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center lg:px-6"
+      className="flex flex-col gap-2 border-b border-line bg-surface px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center"
     >
       {/* The three pipeline stages, in the order they run. */}
-      <div className="flex flex-col gap-px overflow-hidden rounded-md sm:flex-row">
+      <div className="flex flex-col gap-2 sm:flex-row">
         <button
           disabled={loading.scrape}
           aria-busy={loading.scrape}

@@ -22,7 +22,8 @@ function formatTime(iso: string): string {
 }
 
 function statusColor(code: number): string {
-  if (code >= 200 && code < 300) return "text-brand";
+  // A routine 200 stays neutral; only redirects and failures take colour.
+  if (code >= 200 && code < 300) return "text-ink";
   if (code >= 300 && code < 400) return "text-signal";
   return "text-over";
 }

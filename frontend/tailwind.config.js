@@ -24,7 +24,7 @@ export default {
         // Listed above the estimate, failures.
         over: { DEFAULT: "#A33A22", tint: "#F6E3DD" },
         // The one accent: listing events such as a price drop, degraded states.
-        signal: { DEFAULT: "#7D5200", dot: "#C4840A", tint: "#F7EBCF" },
+        signal: { DEFAULT: "#7D5200", dot: "#A86E00", tint: "#F7EBCF" },
       },
       fontFamily: {
         sans: ['"IBM Plex Sans"', "system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],

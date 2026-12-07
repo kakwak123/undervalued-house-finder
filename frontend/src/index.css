@@ -34,7 +34,7 @@
   }
 
   .run-btn {
-    @apply inline-flex min-h-[2.5rem] items-center justify-center gap-2 bg-brand px-4 text-base font-medium text-white transition-colors;
+    @apply inline-flex min-h-[2.5rem] items-center justify-center gap-2 rounded-md bg-brand px-4 text-base font-medium text-white transition-colors;
   }
   .run-btn:hover:not(:disabled) {
     @apply bg-brand-hover;
@@ -44,9 +44,6 @@
   }
   .run-btn:disabled {
     @apply cursor-not-allowed bg-brand-tint text-brand;
-  }
-  .run-btn:focus-visible {
-    @apply relative z-10 outline-offset-2;
   }
 }
 

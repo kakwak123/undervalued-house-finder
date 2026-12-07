@@ -73,7 +73,7 @@ function readValuation(event: ActivityEvent): ValuationSummary | null {
 function gapTone(score: number): { text: string; bar: string } {
   if (score >= 20) return { text: "text-brand font-semibold", bar: "bg-brand" };
   if (score >= 10) return { text: "text-brand font-medium", bar: "bg-brand" };
-  if (score >= -10) return { text: "text-ink", bar: "bg-line-strong" };
+  if (score >= -10) return { text: "text-ink", bar: "bg-faint" };
   return { text: "text-over font-medium", bar: "bg-over" };
 }
 
@@ -83,7 +83,7 @@ function GapBar({ score, barClass }: { score: number; barClass: string }) {
   const width = (Math.min(Math.abs(score), GAP_SCALE) / GAP_SCALE) * 50;
   return (
     <span
-      className="relative hidden h-2 w-20 shrink-0 bg-sunken sm:block"
+      className="relative hidden h-2 w-20 shrink-0 bg-sunken group-hover:bg-line sm:block"
       aria-hidden="true"
     >
       <span
@@ -113,14 +113,15 @@ function ValuationBody({ v }: { v: ValuationSummary }) {
       </span>
       <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1 md:flex-nowrap md:gap-x-4">
         <span className="md:w-24 md:text-right">
-          <span className="mr-1.5 text-xs text-muted md:hidden">Listed</span>
+          <span className="mr-1.5 text-xs text-muted md:sr-only">Listed</span>
           {formatAud(v.listed)}
         </span>
         <span className="md:w-24 md:text-right">
-          <span className="mr-1.5 text-xs text-muted md:hidden">Est.</span>
+          <span className="mr-1.5 text-xs text-muted md:sr-only">Est.</span>
           {formatAud(v.estimated)}
         </span>
         <span className="ml-auto flex items-center gap-2 md:ml-0 md:w-40 md:justify-end">
+          <span className="sr-only">Gap to estimate</span>
           <GapBar score={v.score} barClass={tone.bar} />
           <span className={`w-14 text-right ${tone.text}`}>
             {v.score > 0 ? "+" : v.score < 0 ? "−" : ""}
@@ -201,7 +202,7 @@ function FeedLine({ event }: FeedLineProps) {
         <div className={lineClass}>{line}</div>
       )}
       {expanded && event.detail && (
-        <pre className="mx-4 mb-3 overflow-x-auto rounded border border-line bg-sunken p-3 font-mono text-xs leading-5 text-ink md:ml-[10.5rem]">
+        <pre className="mx-4 mb-3 overflow-x-auto rounded border border-line bg-sunken p-3 font-mono text-xs leading-5 text-ink md:ml-[11.5rem]">
           {JSON.stringify(event.detail, null, 2)}
         </pre>
       )}
@@ -265,6 +266,9 @@ export default function ActivityFeed({ onEvent }: ActivityFeedProps) {
     el.scrollTo({ top: el.scrollHeight, behavior: reduce ? "auto" : "smooth" });
   }, [events]);
 
+  // The price columns are only labelled once a scored listing is on screen.
+  const hasValuation = events.some((e) => readValuation(e) !== null);
+
   return (
     <section aria-labelledby="feed-title" className="flex h-full flex-col">
       <div className="flex items-center justify-between gap-3 px-4 py-3">
@@ -299,9 +303,14 @@ export default function ActivityFeed({ onEvent }: ActivityFeedProps) {
           <span className="w-16 shrink-0">Time</span>
           <span className="w-20 shrink-0">Stage</span>
           <span className="flex-1">What happened</span>
-          <span className="ml-1 w-24 text-right">Listed</span>
-          <span className="ml-1 w-24 text-right">Estimate</span>
-          <span className="ml-1 w-40 text-right">Gap to estimate</span>
+          {hasValuation && (
+            <>
+              <span className="ml-1 w-24 text-right">Listed</span>
+              <span className="ml-1 w-24 text-right">Estimate</span>
+              {/* Starts at the left edge of the gap bar below it. */}
+              <span className="ml-1 w-40 pl-4">Gap to estimate</span>
+            </>
+          )}
           <span className="w-4" />
         </div>
 
