@@ -76,19 +76,19 @@ Open `http://localhost:5173/debug` in your browser.
 
 ## 4. How to trigger a pipeline run
 
-Use the **Manual Triggers** bar at the bottom of the `/debug` page:
+Use the trigger buttons under the header of the `/debug` page:
 
 1. **Run Scraper Now** — simulates fetching listings from realestate.com.au.
    Emits `SCRAPING` events with URL, status code, response time, and listing
-   count. These populate the Browser Preview table at the bottom.
+   count. These populate the Scraper fetches table under the activity feed.
 
 2. **Run Ingestion Now** — simulates upsert logic. Emits `INGESTING`,
    `DB_WRITE`, and `EVENT` (e.g. `PRICE_DROPPED`) events. These populate the
-   DB Live View counters on the right.
+   Database counters on the right.
 
 3. **Run Valuation Now** — simulates the undervaluation scoring pass. Emits
-   `VALUATION` events with suburb-level counts. Updates the "Undervalued"
-   counter in DB Live View.
+   `VALUATION` events, shown in the activity feed with listed price, estimate
+   and gap to estimate side by side.
 
 4. **Reset Events** — clears the in-memory ring buffer on the backend and
    emits a `SYSTEM` confirmation event. The frontend feed is not cleared
