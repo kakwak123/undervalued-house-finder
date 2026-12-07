@@ -79,74 +79,67 @@ export default function DbView({ recentEvents }: DbViewProps) {
   }, [recentEvents]);
 
   return (
-    <div className="flex flex-col h-full">
-      <div className="px-3 py-2 border-b border-gray-700">
-        <span className="text-xs font-semibold text-gray-300 uppercase tracking-wide">
-          DB Live View
-        </span>
-      </div>
+    <section aria-labelledby="db-title" className="flex h-full flex-col">
+      <h2 id="db-title" className="panel-title px-4 py-3">
+        Database
+      </h2>
 
       {/* Counters */}
-      <div className="grid grid-cols-3 gap-2 px-3 py-3 border-b border-gray-700">
-        <div className="bg-gray-800 rounded p-2 text-center">
-          <p className="text-[10px] text-gray-500 uppercase tracking-wide">
-            Total Listings
-          </p>
-          <p className="text-lg font-bold text-white font-mono">
+      <dl className="grid grid-cols-3 divide-x divide-line border-y border-line">
+        <div className="flex flex-col-reverse px-4 py-3">
+          <dt className="text-xs text-muted">Listings</dt>
+          <dd className="text-2xl font-semibold tracking-tight">
             {totalListings ?? "—"}
-          </p>
+          </dd>
         </div>
-        <div className="bg-gray-800 rounded p-2 text-center">
-          <p className="text-[10px] text-gray-500 uppercase tracking-wide">
-            Events Today
-          </p>
-          <p className="text-lg font-bold text-yellow-400 font-mono">
+        <div className="flex flex-col-reverse px-4 py-3">
+          <dt className="text-xs text-muted">Events today</dt>
+          <dd className="text-2xl font-semibold tracking-tight">
             {eventsToday}
-          </p>
+          </dd>
         </div>
-        <div className="bg-gray-800 rounded p-2 text-center">
-          <p className="text-[10px] text-gray-500 uppercase tracking-wide">
-            Undervalued
-          </p>
-          <p className="text-lg font-bold text-green-400 font-mono">
+        <div className="flex flex-col-reverse px-4 py-3">
+          <dt className="text-xs text-muted">Undervalued</dt>
+          <dd className="text-2xl font-semibold tracking-tight text-brand">
             {undervaluedCount}
-          </p>
+          </dd>
         </div>
-      </div>
+      </dl>
 
       {/* Live events table */}
-      <div className="flex-1 overflow-y-auto">
-        <table className="w-full text-[11px] font-mono">
+      <div className="max-h-80 flex-1 overflow-y-auto lg:max-h-none">
+        <table className="w-full text-sm">
+          <caption className="sr-only">Listing events written this session</caption>
           <thead>
-            <tr className="text-gray-500 uppercase text-[9px] border-b border-gray-700">
-              <th className="px-3 py-1 text-left">Time</th>
-              <th className="px-3 py-1 text-left">Type</th>
-              <th className="px-3 py-1 text-left">Listing ID</th>
+            <tr className="sticky top-0 border-b border-line bg-paper text-left">
+              <th scope="col" className="col-head">Time</th>
+              <th scope="col" className="col-head">Event</th>
+              <th scope="col" className="col-head">Listing</th>
             </tr>
           </thead>
           <tbody>
             {dbRows.length === 0 && (
               <tr>
-                <td colSpan={3} className="px-3 py-4 text-gray-600 text-center">
-                  No events yet
+                <td colSpan={3} className="px-4 py-6 text-base text-muted">
+                  No listing events yet. Price drops and auction changes found
+                  during ingestion are listed here.
                 </td>
               </tr>
             )}
             {dbRows.map((row) => (
-              <tr
-                key={row.id}
-                className="border-b border-gray-800 hover:bg-gray-800"
-              >
-                <td className="px-3 py-1 text-gray-400">
+              <tr key={row.id} className="border-b border-line hover:bg-sunken">
+                <td className="px-4 py-2 text-muted">
                   {formatTime(row.timestamp)}
                 </td>
-                <td className="px-3 py-1 text-yellow-300">{row.event_type}</td>
-                <td className="px-3 py-1 text-gray-300">{row.listing_id}</td>
+                <td className="px-4 py-2 font-medium text-signal">
+                  {row.event_type.replace(/_/g, " ").toLowerCase()}
+                </td>
+                <td className="px-4 py-2 font-mono text-xs">{row.listing_id}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-    </div>
+    </section>
   );
 }
