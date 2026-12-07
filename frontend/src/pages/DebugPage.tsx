@@ -14,30 +14,32 @@ export default function DebugPage() {
   }, []);
 
   return (
-    <div className="flex flex-col h-screen bg-gray-950 text-gray-100 overflow-hidden">
-      {/* TOP BAR — System Health */}
+    <div className="flex min-h-screen flex-col lg:h-screen lg:min-h-[40rem] lg:overflow-hidden">
+      {/* TOP — name and system health */}
       <HealthBar />
 
-      {/* MIDDLE — Activity Feed + DB View */}
-      <div className="flex flex-1 min-h-0 divide-x divide-gray-700">
-        {/* LEFT: Activity Feed */}
-        <div className="flex-1 min-w-0 overflow-hidden">
-          <ActivityFeed onEvent={handleEvent} />
-        </div>
-
-        {/* RIGHT: DB Live View */}
-        <div className="w-80 shrink-0 overflow-hidden">
-          <DbView recentEvents={allEvents} />
-        </div>
-      </div>
-
-      {/* BOTTOM — Browser Preview (scraper fetch log) */}
-      <div className="h-48 shrink-0 border-t border-gray-700 overflow-hidden">
-        <BrowserPreview recentEvents={allEvents} />
-      </div>
-
-      {/* TRIGGER PANEL */}
+      {/* Manual triggers sit above the feed they write to */}
       <TriggerPanel />
+
+      {/* Panels stack on small screens; two columns from lg up */}
+      <main className="flex flex-1 flex-col lg:min-h-0 lg:flex-row">
+        <div className="flex min-w-0 flex-1 flex-col lg:min-h-0">
+          {/* Activity feed */}
+          <div className="h-[70vh] min-h-[20rem] bg-surface lg:h-auto lg:min-h-0 lg:flex-1">
+            <ActivityFeed onEvent={handleEvent} />
+          </div>
+
+          {/* Scraper fetch log */}
+          <div className="shrink-0 border-t border-line-strong bg-surface lg:h-56">
+            <BrowserPreview recentEvents={allEvents} />
+          </div>
+        </div>
+
+        {/* Database counters and listing events */}
+        <aside className="shrink-0 border-t border-line-strong bg-surface lg:w-[22rem] lg:border-l lg:border-t-0">
+          <DbView recentEvents={allEvents} />
+        </aside>
+      </main>
     </div>
   );
 }

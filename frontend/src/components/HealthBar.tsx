@@ -1,23 +1,31 @@
 import { useEffect, useState } from "react";
 import type { HealthState, ServiceStatus } from "../types";
 
-const STATUS_COLORS: Record<string, string> = {
-  ok: "bg-green-500 text-white",
-  degraded: "bg-yellow-400 text-gray-900",
-  error: "bg-red-500 text-white",
-  unknown: "bg-gray-600 text-gray-300",
+const STATUS_DOT: Record<string, string> = {
+  ok: "bg-brand",
+  degraded: "bg-signal-dot",
+  error: "bg-over",
+  unknown: "border border-line-strong bg-transparent",
 };
 
-function StatusPill({ service }: { service: ServiceStatus }) {
-  const colorClass = STATUS_COLORS[service.status] ?? STATUS_COLORS["unknown"];
+const STATUS_TEXT: Record<string, string> = {
+  ok: "text-ink",
+  degraded: "text-signal",
+  error: "text-over",
+  unknown: "text-muted",
+};
+
+function ServiceState({ service }: { service: ServiceStatus }) {
+  const dot = STATUS_DOT[service.status] ?? STATUS_DOT["unknown"];
+  const text = STATUS_TEXT[service.status] ?? STATUS_TEXT["unknown"];
   return (
-    <span
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${colorClass}`}
-      title={service.detail ?? undefined}
-    >
-      <span>{service.name}</span>
-      <span className="opacity-75">{service.status}</span>
-    </span>
+    <div title={service.detail ?? undefined}>
+      <dt className="text-xs capitalize text-muted">{service.name}</dt>
+      <dd className={`flex items-center gap-1.5 font-medium ${text}`}>
+        <span className={`h-2 w-2 rounded-full ${dot}`} aria-hidden="true" />
+        {service.status}
+      </dd>
+    </div>
   );
 }
 
@@ -59,24 +67,39 @@ export default function HealthBar() {
   void tick;
 
   return (
-    <div className="flex items-center gap-4 px-4 py-2 bg-gray-900 border-b border-gray-700 text-sm font-mono">
-      <span className="text-gray-400 font-semibold tracking-wide">
-        SYSTEM HEALTH
-      </span>
+    <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 border-b border-line bg-surface px-4 py-3 lg:px-6">
+      <div>
+        <h1 className="text-xl font-semibold tracking-tight">
+          Undervalued House Finder
+        </h1>
+        <p className="text-sm text-muted">Pipeline monitor</p>
+      </div>
+
       {health ? (
-        <>
-          <StatusPill service={health.scraper} />
-          <StatusPill service={health.supabase} />
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-indigo-700 text-white">
-            Scrapfly {health.scrapfly_credits.toLocaleString()} credits
-          </span>
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-700 text-gray-200">
-            Next run in {countdown(health.scheduler.next_run)}
-          </span>
-        </>
+        <dl
+          aria-label="System health"
+          className="grid grid-cols-2 gap-x-8 gap-y-2 text-base sm:flex sm:gap-x-8"
+        >
+          <ServiceState service={health.scraper} />
+          <ServiceState service={health.supabase} />
+          <div>
+            <dt className="text-xs text-muted">Scrapfly credits</dt>
+            <dd className="font-medium">
+              {health.scrapfly_credits.toLocaleString()}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-muted">Next run in</dt>
+            <dd className="font-medium">
+              {countdown(health.scheduler.next_run)}
+            </dd>
+          </div>
+        </dl>
       ) : (
-        <span className="text-gray-500 text-xs">Connecting to backend…</span>
+        <p className="text-sm text-muted" role="status">
+          Connecting to backend…
+        </p>
       )}
-    </div>
+    </header>
   );
 }
